@@ -1,4 +1,4 @@
-package io.github.kegeke.usergeneration.service;
+package io.github.kegeke.usergeneration.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

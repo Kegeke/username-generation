@@ -16,7 +16,7 @@ public class NameDictionary {
             LAST_NAMES = Files.readAllLines(
                     Paths.get(NameDictionary.class.getResource("/last_name_RU.txt").toURI()));
         } catch (Exception e) {
-            throw new RuntimeException("Не удалось загрузить имена", e);
+            throw new RuntimeException("Не удалось загрузить имена: ", e);
         }
     }
 

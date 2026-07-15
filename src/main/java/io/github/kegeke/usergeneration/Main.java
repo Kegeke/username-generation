@@ -1,6 +1,7 @@
 package io.github.kegeke.usergeneration;
 
-import io.github.kegeke.usergeneration.generator.UserGenerator;
+import io.github.kegeke.usergeneration.console.ConsoleUI;
+import io.github.kegeke.usergeneration.model.UserGender;
 import io.github.kegeke.usergeneration.storage.UserFileWriter;
 
 /*
@@ -17,6 +18,17 @@ import io.github.kegeke.usergeneration.storage.UserFileWriter;
 
 public class Main {
     static void main() {
-        UserFileWriter.writeUsersToFile();
+        ConsoleUI ui = new ConsoleUI();
+
+        int countOfUsers = ui.askCountUsers();
+        UserGender userGender = ui.askGenderUsers();
+
+        // boolean male
+        // boolean female
+
+        UserFileWriter.writeUsersToFile(countOfUsers);
+        System.out.println("Готово! Рандомные пользователи записаны в файл");
+
+        ui.closeScanner();
     }
 }

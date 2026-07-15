@@ -1,6 +1,6 @@
 package io.github.kegeke.usergeneration.generator;
 
-import io.github.kegeke.usergeneration.service.User;
+import io.github.kegeke.usergeneration.model.User;
 
 import java.util.Random;
 
