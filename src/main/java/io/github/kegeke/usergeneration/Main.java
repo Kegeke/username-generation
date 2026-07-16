@@ -20,15 +20,18 @@ public class Main {
     static void main() {
         ConsoleUI ui = new ConsoleUI();
 
-        int countOfUsers = ui.askCountUsers();
-        UserGender userGender = ui.askGenderUsers();
+        try {
+            int countOfUsers = ui.askCountUsers();
+            UserGender userGender = ui.askGenderUsers();
 
-        // boolean male
-        // boolean female
+            // boolean male
+            // boolean female
 
-        UserFileWriter.writeUsersToFile(countOfUsers);
-        System.out.println("Готово! Рандомные пользователи записаны в файл");
-
-        ui.closeScanner();
+            UserFileWriter.writeUsersToFile(countOfUsers);
+            // Может быть закинуть в ConsoleUI
+            System.out.println("Готово! Случайные пользователи записаны в файл");
+        } finally {
+            ui.close();
+        }
     }
 }

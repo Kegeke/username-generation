@@ -6,18 +6,16 @@ import java.util.Scanner;
 
 public class ConsoleUI {
 
-    private final Scanner scanner;
+    ConsoleInput input;
 
     public ConsoleUI() {
-        this.scanner = new Scanner(System.in);
-
-        // Спорно, что этот кусочек кода должен находиться здесь
         System.out.println("Бобро пожаловать в Генератор пользователей!");
+
+        input = new ConsoleInput();
     }
 
     public int askCountUsers() {
-        System.out.print("Введите количество пользователей: ");
-        return scanner.nextInt();
+        return input.readPositiveInt("Ведите количество пользователей (больше 0): ");
     }
 
     public UserGender askGenderUsers() {
@@ -27,13 +25,12 @@ public class ConsoleUI {
                     2. Мужчины
                     3. Смешанные
                 """);
-        System.out.print("Опция (1-3): ");
-        int choice = scanner.nextInt();
 
-        return UserGender.fromCode(choice);
+        int option = input.readIntInRange("Ваша опция (1-3): ", 1, 3);
+        return UserGender.fromCode(option);
     }
 
-    public void closeScanner() {
-        scanner.close();
+    public void close() {
+        input.close();
     }
 }
