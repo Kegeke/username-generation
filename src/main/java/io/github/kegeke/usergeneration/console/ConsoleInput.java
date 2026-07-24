@@ -15,13 +15,13 @@ public class ConsoleInput {
 
     public int readIntInRange(String prompt, int min, int max) {
         while (true) {
-            System.out.println(prompt);
+            System.out.print(prompt);
             try {
-                int count = Integer.parseInt(scanner.nextLine().trim());
-                if (count >= min && count <= max) {
-                    return count;
+                int num = Integer.parseInt(scanner.nextLine().trim());
+                if (isNumberInRange(num, min, max)) {
+                    return num;
                 }
-                System.out.println("Введите число больше 0. Ваше число: " + count);
+                System.out.println("Введите число больше 0. Ваше число: " + num);
             } catch (NumberFormatException e) {
                 System.out.println("Ошибка: введите число!");
             }
@@ -30,6 +30,10 @@ public class ConsoleInput {
 
     public int readPositiveInt(String prompt) {
         return readIntInRange(prompt, 1, Integer.MAX_VALUE);
+    }
+
+    private boolean isNumberInRange(int num, int min, int max) {
+        return num >= min && num <= max;
     }
 
     public void close() {
